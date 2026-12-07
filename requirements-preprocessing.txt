@@ -1,0 +1,11 @@
+# Step 0 only (notebooks/preprocess.ipynb): raw .rds clinical files, CT volumes and segmentations.
+jupyter==1.1.1
+nbformat==5.10.4
+nbconvert==7.17.1
+ipykernel
+rpy2==3.5.17          # needs R (>= 4.1); rpy2 >= 3.6 requires R >= 4.5
+pydicom               # raw DICOM fallback
+pynrrd                # doctor-preprocessed .nrrd volumes
+nibabel==5.4.2        # .nii segmentation masks
+scikit-image==0.26.0
+sentence-transformers # semantic feature embeddings used by the export

@@ -1,0 +1,35 @@
+XGBoost + coalition dropout (K=8, p=0.5): test QWK full input = 0.694
+  XGBoost + coalition dropout full-input metrics (QWK / macro AUC): train=0.890 / 0.982  val=0.651 / 0.800  test=0.694 / 0.825
+NeuMiss + coalition dropout (p=0.5): val QWK 0.671, test QWK full input = 0.645
+  NeuMiss + coalition dropout full-input metrics (QWK / macro AUC): train=0.796 / 0.924  val=0.671 / 0.808  test=0.645 / 0.798
+
+XGBoost + coalition dropout, masked with native code vs its retrain reference:
+                    retrain  masked (coal. dropout)
+gcs                  0.0607                  0.0499
+administr_info_adm   0.0066                  0.0005
+biom_infl            0.0073                  0.0043
+biom_neuro           0.0049                  0.0036
+clin_info_adm        0.0397                  0.0377
+ct_read_adm          0.0397                  0.0422
+demographic          0.0359                  0.0463
+pre_ICU              0.0089                  0.0055
+trauma_event         0.0148                  0.0113
+ct_events            0.0001                 -0.0073
+
+NeuMiss + coalition dropout, masked with native code vs its retrain reference:
+                    retrain  masked (coal. dropout)
+gcs                  0.0608                  0.0449
+administr_info_adm   0.0065                 -0.0012
+biom_infl            0.0070                  0.0037
+biom_neuro           0.0036                  0.0024
+clin_info_adm        0.0402                  0.0639
+ct_read_adm          0.0320                  0.0377
+demographic          0.0355                  0.0397
+pre_ICU              0.0087                  0.0017
+trauma_event         0.0166                  0.0201
+ct_events           -0.0003                  0.0013
+
+  model          training    operator  v_full  v_empty    MAE    bias  spearman_v  shapley_L1  rank_rho         worst  worst_d
+XGBoost coalition dropout native code  0.7692   0.5752 0.0305 -0.0304      0.9607      0.0504    0.9394           gcs  -0.0109
+NeuMiss coalition dropout native code  0.7710   0.5569 0.0239 -0.0197      0.8551      0.0738    0.9030 clin_info_adm   0.0237
+(for reference, no dropout from operators_agreement.csv: XGBoost -1  L1=0.135 rho=0.64 MAE=0.027; NeuMiss NaN  L1=0.112 rho=0.64 MAE=0.068)

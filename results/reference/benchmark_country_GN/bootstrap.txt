@@ -1,0 +1,28 @@
+23 test centers, sizes: [231, 211, 113, 84, 81, 64, 52, 49, 49, 38, 38, 35, 35, 26, 22, 19, 17, 16, 10, 7, 3, 3, 3]
+
+center bootstrap (B=4000) -- test QWK:
+model                                     QWK            95% CI   P(win)
+S6 event-BERT d=64 + coalition dropout (p=0.5)  0.711  [ 0.663,  0.751]    96.2%
+S3b NeuMiss                             0.686  [ 0.634,  0.730]     1.1%
+S7 GRU-D                                0.680  [ 0.630,  0.718]     1.1%
+S3b LightGBM                            0.678  [ 0.633,  0.723]     0.8%
+S3b EBM                                 0.675  [ 0.633,  0.710]     0.7%
+S3 XGBoost                              0.679  [ 0.638,  0.718]     0.2%
+S1 presence logreg                      0.443  [ 0.372,  0.513]     0.0%
+S2 tabular logreg                       0.645  [ 0.594,  0.682]     0.0%
+S4 residual logreg                      0.651  [ 0.605,  0.686]     0.0%
+S6 event-BERT d=64                      0.665  [ 0.614,  0.705]     0.0%
+
+paired deltas vs winner (S6 event-BERT d=64 + coalition dropout (p=0.5)):
+model                                     dQWK            95% CI  p(two-sided)
+S3b NeuMiss                              0.024  [ 0.002,  0.042]         0.026 *
+S7 GRU-D                                 0.030  [ 0.005,  0.061]         0.025 *
+S3b LightGBM                             0.032  [ 0.007,  0.052]         0.017 *
+S3b EBM                                  0.035  [ 0.007,  0.064]         0.015 *
+S3 XGBoost                               0.032  [ 0.009,  0.052]         0.005 *
+S1 presence logreg                       0.268  [ 0.205,  0.319]         0.000 *
+S2 tabular logreg                        0.065  [ 0.032,  0.109]         0.000 *
+S4 residual logreg                       0.060  [ 0.036,  0.088]         0.000 *
+S6 event-BERT d=64                       0.046  [ 0.021,  0.081]         0.000 *
+
+* = 95% CI of the paired difference excludes 0

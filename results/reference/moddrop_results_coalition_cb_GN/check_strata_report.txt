@@ -1,0 +1,78 @@
+GCS-48h unscorable: n=332  outcome dist (good..dead/veg)=[0.105 0.084 0.193 0.617]
+GCS-48h scored: n=874  outcome dist (good..dead/veg)=[0.221 0.114 0.227 0.438]
+
+== per-stratum headroom ==
+  masked       GCS-48h unscorable: v0=0.557 vF=0.736 room=0.180  GCS-48h scored: v0=0.564 vF=0.773 room=0.209
+  retrain      GCS-48h unscorable: v0=0.538 vF=0.756 room=0.218  GCS-48h scored: v0=0.552 vF=0.782 room=0.231
+  retrain s0   GCS-48h unscorable: v0=0.552 vF=0.742 room=0.191  GCS-48h scored: v0=0.559 vF=0.782 room=0.223
+  retrain s1   GCS-48h unscorable: v0=0.524 vF=0.770 room=0.246  GCS-48h scored: v0=0.544 vF=0.783 room=0.239
+
+== Shapley value and share of headroom per family, per stratum ==
+
+-- masked --
+                    GCS-48h unscorable phi  GCS-48h unscorable share  GCS-48h unscorable se  GCS-48h scored phi  GCS-48h scored share  GCS-48h scored se  share ratio unscorable/scored
+gcs                                  0.018                     0.098                  0.006               0.067                 0.318              0.006                          0.309
+administr_info_adm                  -0.000                    -0.003                  0.000              -0.000                -0.002              0.000                          1.688
+biom_infl                            0.002                     0.009                  0.001               0.004                 0.021              0.001                          0.418
+biom_neuro                           0.002                     0.011                  0.001               0.007                 0.033              0.001                          0.326
+clin_info_adm                        0.039                     0.219                  0.006               0.044                 0.209              0.003                          1.050
+ct_read_adm                          0.067                     0.371                  0.006               0.041                 0.197              0.003                          1.883
+demographic                          0.030                     0.165                  0.006               0.031                 0.147              0.003                          1.118
+pre_ICU                             -0.000                    -0.001                  0.002               0.002                 0.009              0.001                         -0.142
+trauma_event                         0.023                     0.130                  0.004               0.014                 0.065              0.002                          2.000
+ct_events                            0.000                     0.002                  0.000               0.001                 0.003              0.000                          0.711
+
+-- retrain --
+                    GCS-48h unscorable phi  GCS-48h unscorable share  GCS-48h unscorable se  GCS-48h scored phi  GCS-48h scored share  GCS-48h scored se  share ratio unscorable/scored
+gcs                                  0.059                     0.268                  0.005               0.071                 0.308              0.004                          0.871
+administr_info_adm                   0.005                     0.021                  0.001               0.006                 0.025              0.001                          0.836
+biom_infl                            0.004                     0.018                  0.001               0.008                 0.037              0.001                          0.502
+biom_neuro                           0.003                     0.015                  0.001               0.005                 0.022              0.001                          0.674
+clin_info_adm                        0.033                     0.149                  0.005               0.048                 0.208              0.003                          0.716
+ct_read_adm                          0.040                     0.184                  0.005               0.033                 0.141              0.002                          1.306
+demographic                          0.044                     0.203                  0.004               0.041                 0.176              0.003                          1.154
+pre_ICU                              0.008                     0.038                  0.002               0.008                 0.035              0.001                          1.101
+trauma_event                         0.022                     0.103                  0.003               0.011                 0.048              0.001                          2.136
+ct_events                           -0.000                    -0.000                  0.000               0.000                 0.000              0.000                         -0.373
+
+-- retrain s0 --
+                    GCS-48h unscorable phi  GCS-48h unscorable share  GCS-48h unscorable se  GCS-48h scored phi  GCS-48h scored share  GCS-48h scored se  share ratio unscorable/scored
+gcs                                  0.050                     0.265                  0.005               0.069                 0.310              0.004                          0.852
+administr_info_adm                   0.004                     0.021                  0.001               0.006                 0.028              0.001                          0.747
+biom_infl                            0.002                     0.013                  0.001               0.007                 0.032              0.001                          0.393
+biom_neuro                          -0.001                    -0.006                  0.001               0.004                 0.017              0.001                         -0.327
+clin_info_adm                        0.035                     0.185                  0.005               0.050                 0.226              0.003                          0.819
+ct_read_adm                          0.037                     0.192                  0.005               0.031                 0.139              0.002                          1.384
+demographic                          0.040                     0.211                  0.005               0.040                 0.180              0.003                          1.173
+pre_ICU                              0.005                     0.026                  0.002               0.006                 0.026              0.001                          0.999
+trauma_event                         0.019                     0.101                  0.003               0.010                 0.047              0.001                          2.155
+ct_events                           -0.001                    -0.007                  0.000              -0.001                -0.004              0.000                          1.564
+
+-- retrain s1 --
+                    GCS-48h unscorable phi  GCS-48h unscorable share  GCS-48h unscorable se  GCS-48h scored phi  GCS-48h scored share  GCS-48h scored se  share ratio unscorable/scored
+gcs                                  0.067                     0.271                  0.006               0.073                 0.306              0.004                          0.888
+administr_info_adm                   0.005                     0.021                  0.001               0.005                 0.022              0.001                          0.941
+biom_infl                            0.006                     0.023                  0.001               0.010                 0.041              0.001                          0.558
+biom_neuro                           0.007                     0.030                  0.001               0.006                 0.026              0.001                          1.161
+clin_info_adm                        0.030                     0.121                  0.005               0.046                 0.192              0.003                          0.633
+ct_read_adm                          0.044                     0.178                  0.005               0.034                 0.143              0.002                          1.245
+demographic                          0.049                     0.197                  0.004               0.041                 0.173              0.003                          1.143
+pre_ICU                              0.012                     0.048                  0.002               0.010                 0.043              0.001                          1.114
+trauma_event                         0.026                     0.104                  0.003               0.012                 0.049              0.001                          2.113
+ct_events                            0.001                     0.005                  0.000               0.001                 0.005              0.000                          1.071
+
+== conditional marginals per stratum (Shapley-weighted) ==
+  masked       GCS-48h unscorable: CT|GCS in=0.0418 out=0.0913  GCS|CT in=0.0017 out=0.0336  GCS-48h scored: CT|GCS in=0.0112 out=0.0713  GCS|CT in=0.0347 out=0.0983
+  retrain      GCS-48h unscorable: CT|GCS in=0.0147 out=0.0658  GCS|CT in=0.0377 out=0.0795  GCS-48h scored: CT|GCS in=0.0092 out=0.0559  GCS|CT in=0.0428 out=0.0993
+  retrain s0   GCS-48h unscorable: CT|GCS in=0.0150 out=0.0580  GCS|CT in=0.0342 out=0.0666  GCS-48h scored: CT|GCS in=0.0097 out=0.0520  GCS|CT in=0.0437 out=0.0947
+  retrain s1   GCS-48h unscorable: CT|GCS in=0.0143 out=0.0735  GCS|CT in=0.0411 out=0.0924  GCS-48h scored: CT|GCS in=0.0087 out=0.0597  GCS|CT in=0.0419 out=0.1039
+  pairwise interaction I(ct_read_adm, gcs) per stratum: GCS-48h unscorable: masked=-0.0293 retrain=-0.0302  GCS-48h scored: masked=-0.0449 retrain=-0.0321
+
+== within-stratum noise: retrain seed-vs-seed vs masked-vs-retrain ==
+  GCS-48h unscorable   Shapley L1: seed-seed=0.0662  masked-retrain=0.1076 (max |d| 0.0410 on gcs);  coalition MAE: seed-seed=0.0175  masked-retrain=0.0284 bias=-0.0198
+  GCS-48h scored       Shapley L1: seed-seed=0.0266  masked-retrain=0.0485 (max |d| 0.0098 on demographic);  coalition MAE: seed-seed=0.0104  masked-retrain=0.0116 bias=-0.0077
+
+== presence game vs value game, GCS per stratum ==
+  GCS-48h unscorable   GCS: presence=+0.0371  value masked=+0.0176  value retrain=+0.0586   | CT reading: presence=+0.0018  value masked=+0.0665  retrain=+0.0402
+  GCS-48h scored       GCS: presence=+0.0380  value masked=+0.0665  value retrain=+0.0711   | CT reading: presence=+0.0003  value masked=+0.0412  retrain=+0.0325
+  cohort-wide GCS: presence=+0.0377  value masked=+0.0530  retrain=+0.0676

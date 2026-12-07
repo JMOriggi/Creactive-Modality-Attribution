@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the paper below (preferred-citation) and, if useful, the software itself."
+type: software
+title: "Creactive-Modality-Attribution: present-event transformer and modality Shapley game for the CREACTIVE TBI cohort"
+authors:
+  - family-names: Origgi
+    given-names: Juan Manuel
+    affiliation: "Istituto di Ricerche Farmacologiche Mario Negri IRCCS; Maastricht University"
+repository-code: "https://github.com/JMOriggi/Creactive-Modality-Attribution"
+year: 2026
+preferred-citation:
+  type: article
+  title: "Present-Event Transformer as an Epidemiological Instrument for Modality Attribution in Traumatic Brain Injury Cohort with Informative Missingness"
+  authors:
+    - family-names: Origgi
+      given-names: Juan Manuel
+      affiliation: "Istituto di Ricerche Farmacologiche Mario Negri IRCCS; Maastricht University"
+    - family-names: Nattino
+      given-names: Giovanni
+      affiliation: "Istituto di Ricerche Farmacologiche Mario Negri IRCCS"
+    - family-names: Zeegers
+      given-names: Maurice
+      affiliation: "Maastricht University"
+    - family-names: Wesselius
+      given-names: Anke
+      affiliation: "Maastricht University"
+  year: 2026
+  notes: "Manuscript. Update journal, volume, pages and DOI on publication."

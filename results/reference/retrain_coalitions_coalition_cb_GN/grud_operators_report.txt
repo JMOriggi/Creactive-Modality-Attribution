@@ -1,0 +1,29 @@
+GRU-D retrain seed-to-seed noise floor: MAE=0.0088  Shapley L1=0.0335
+GRU-D retrain reference: v(full)=0.757  v(empty)=0.554
+full model: val QWK 0.656 @ep 7, test QWK 0.680 (18s)
+coalition-dropout training: val QWK 0.670 @ep 26, test QWK 0.682 (34s)
+  scored full model / native
+  scored full model / neg1
+  scored full model / mean
+  scored coalition-dropout training / native
+  scored coalition-dropout training / neg1
+  scored coalition-dropout training / mean
+
+== GRU-D removal operators vs GRU-D remove-and-retrain reference ==
+                    reader operator  v_full  v_empty    MAE    bias  max|d|  spearman_v  shapley_L1  shapley_rank_rho worst_modality
+                full model   native  0.7713   0.5943 0.0173 -0.0150  0.0517      0.9406      0.0483            0.8182    demographic
+                full model     neg1  0.7713   0.4545 0.2374 -0.2374  0.3803      0.0634      0.3422            0.2606            gcs
+                full model     mean  0.7713   0.6255 0.1053 -0.1038  0.2750      0.0853      0.2446            0.2121      biom_infl
+coalition-dropout training   native  0.7688   0.5715 0.0172 -0.0157  0.0609      0.9362      0.0400            0.8788    ct_read_adm
+coalition-dropout training     neg1  0.7688   0.5738 0.1488 -0.1487  0.3160     -0.1864      0.2865            0.2000            gcs
+coalition-dropout training     mean  0.7688   0.6617 0.0583 -0.0523  0.1281      0.3808      0.1563            0.3818            gcs
+
+== Shapley values ==
+                                        gcs  administr_info_adm  biom_infl  biom_neuro  clin_info_adm  ct_read_adm  demographic  pre_ICU  trauma_event  ct_events
+retrain                              0.0581              0.0070     0.0033      0.0052         0.0399       0.0319       0.0336   0.0091        0.0149     0.0005
+full model | native                  0.0677              0.0016     0.0046      0.0022         0.0369       0.0317       0.0203  -0.0004        0.0120     0.0004
+full model | neg1                   -0.0231             -0.0098     0.0602      0.0063         0.0904       0.0773       0.0499   0.0121        0.0695    -0.0160
+full model | mean                    0.0042              0.0005     0.0870     -0.0119         0.0047       0.0143       0.0284   0.0178        0.0160    -0.0152
+coalition-dropout training | native  0.0600              0.0047     0.0044      0.0024         0.0345       0.0443       0.0296   0.0005        0.0164     0.0004
+coalition-dropout training | neg1   -0.0365             -0.0144     0.0288     -0.0050         0.0651       0.0804       0.0203   0.0100        0.0539    -0.0075
+coalition-dropout training | mean    0.0189              0.0010     0.0309      0.0075         0.0256       0.0087       0.0024   0.0046        0.0078    -0.0004

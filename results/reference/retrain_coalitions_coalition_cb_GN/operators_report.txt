@@ -1,0 +1,37 @@
+== removal operator vs remove-and-retrain reference (held-out centres, per-patient ordinal score) ==
+reference v(full)/v(empty): transformer=0.775/0.548, XGBoost=0.773/0.554, NeuMiss=0.764/0.554
+     family            reader operator  v_full  v_empty    MAE    bias  max|d|  spearman_v  shapley_L1  shapley_rank_rho     worst_modality  worst_d
+transformer coalition dropout     drop  0.7633   0.5621 0.0153 -0.0111  0.0539      0.9298      0.0603            0.8545                gcs  -0.0146
+transformer        no dropout     drop  0.7758   0.6276 0.0326 -0.0094  0.1693      0.6488      0.1888            0.4303                gcs  -0.0624
+transformer coalition dropout      nan  0.7633   0.6188 0.0231 -0.0095  0.1170      0.8523      0.1349            0.5030        ct_read_adm  -0.0384
+transformer        no dropout      nan  0.7758   0.6396 0.0287 -0.0155  0.1423      0.7858      0.1376            0.6970 administr_info_adm  -0.0449
+transformer coalition dropout     neg1  0.7633   0.5673 0.1104 -0.1083  0.2975     -0.0067      0.2772            0.2242                gcs  -0.1297
+transformer        no dropout     neg1  0.7758   0.6622 0.0849 -0.0762  0.3065      0.1868      0.2278            0.2606                gcs  -0.1320
+transformer coalition dropout     mean  0.7633   0.5692 0.0374 -0.0370  0.0978      0.9307      0.1005            0.8303                gcs   0.0318
+transformer        no dropout     mean  0.7758   0.5904 0.0286 -0.0212  0.1068      0.8720      0.1279            0.4424      clin_info_adm  -0.0466
+    XGBoost        full model     neg1  0.7729   0.6464 0.0276 -0.0208  0.1055      0.7819      0.1494            0.7576      clin_info_adm  -0.0293
+    NeuMiss        full model     neg1  0.7604   0.3421 0.2417 -0.2414  0.4198     -0.0579      0.4650           -0.0061         biom_neuro   0.1161
+    XGBoost        full model      nan  0.7729   0.6623 0.0472 -0.0404  0.2161      0.6509      0.1363            0.6485        ct_read_adm  -0.0441
+    NeuMiss        full model      nan  0.7604   0.5586 0.0764 -0.0759  0.1680      0.5661      0.1415            0.7455      clin_info_adm   0.0593
+    XGBoost        full model     mean  0.7729   0.6545 0.0209 -0.0144  0.1006      0.8885      0.1216            0.8424      clin_info_adm  -0.0323
+    NeuMiss        full model     mean  0.7604   0.6678 0.0493 -0.0436  0.1382      0.6373      0.1786            0.6970      clin_info_adm  -0.0345
+
+== Shapley values per operator ==
+                                           gcs  administr_info_adm  biom_infl  biom_neuro  clin_info_adm  ct_read_adm  demographic  pre_ICU  trauma_event  ct_events
+transformer | retrain                   0.0676              0.0055     0.0072      0.0045         0.0438       0.0347       0.0417   0.0081        0.0142     0.0000
+XGBoost | retrain                       0.0607              0.0066     0.0073      0.0049         0.0397       0.0397       0.0359   0.0089        0.0148     0.0001
+NeuMiss | retrain                       0.0608              0.0065     0.0070      0.0036         0.0402       0.0320       0.0355   0.0087        0.0166    -0.0003
+transformer | coalition dropout | drop  0.0530             -0.0004     0.0035      0.0055         0.0426       0.0482       0.0305   0.0014        0.0162     0.0006
+transformer | no dropout | drop         0.0052              0.0164     0.0085      0.0034         0.0343       0.0525       0.0656  -0.0214       -0.0172     0.0009
+transformer | coalition dropout | nan   0.0772             -0.0081     0.0025      0.0101         0.0545      -0.0037       0.0280  -0.0132       -0.0028     0.0000
+transformer | no dropout | nan          0.0591             -0.0394     0.0023      0.0185         0.0529       0.0325       0.0232  -0.0123       -0.0007     0.0003
+transformer | coalition dropout | neg1 -0.0621             -0.0078     0.0033      0.0096         0.0435       0.0650       0.0485   0.0010        0.0948     0.0002
+transformer | no dropout | neg1        -0.0644             -0.0202     0.0035      0.0035         0.0500       0.0443       0.0466  -0.0002        0.0497     0.0009
+transformer | coalition dropout | mean  0.0994              0.0073     0.0017      0.0024         0.0162       0.0235       0.0379   0.0023        0.0034    -0.0000
+transformer | no dropout | mean         0.1013              0.0138     0.0027      0.0004        -0.0028       0.0231       0.0426   0.0023        0.0020    -0.0000
+XGBoost | full model | neg1             0.0356             -0.0046     0.0044      0.0016         0.0104       0.0130       0.0644  -0.0047        0.0061     0.0002
+NeuMiss | full model | neg1            -0.0500              0.0047     0.0064      0.1197         0.1273       0.0195       0.0813   0.0057        0.0545     0.0492
+XGBoost | full model | nan              0.0680             -0.0011     0.0141     -0.0069         0.0177      -0.0044       0.0197   0.0059       -0.0006    -0.0019
+NeuMiss | full model | nan              0.0110              0.0054     0.0028      0.0019         0.0995       0.0240       0.0344  -0.0006        0.0227     0.0007
+XGBoost | full model | mean             0.0525              0.0005     0.0105     -0.0186         0.0074       0.0226       0.0433   0.0009        0.0032    -0.0040
+NeuMiss | full model | mean             0.0391              0.0015     0.0373     -0.0131         0.0057       0.0098       0.0167   0.0013       -0.0004    -0.0053

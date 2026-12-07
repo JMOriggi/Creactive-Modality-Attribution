@@ -1,0 +1,14 @@
+# data are never committed
+data/
+# run outputs (the aggregate reference outputs in results/reference/ are tracked)
+results/*
+!results/reference/
+logs/
+*.pt
+*.npz
+# python
+__pycache__/
+*.pyc
+.env/
+.venv/
+.ipynb_checkpoints/

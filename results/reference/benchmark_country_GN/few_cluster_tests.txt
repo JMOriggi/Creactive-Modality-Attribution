@@ -1,0 +1,14 @@
+23 test centres, effective clusters (sum n)^2/sum n^2 = 10.1
+reference (best test QWK): S6 event-BERT d=64 + coalition dropout (p=0.5)
+
+few-cluster inference on paired dQWK = ref - model
+model                                               dQWK  jackknife SE      t  sign-flip p
+S1 presence logreg                                +0.268         0.029   9.19        0.000
+S2 tabular logreg                                 +0.065         0.020   3.30        0.009
+S3 XGBoost                                        +0.032         0.011   2.89        0.040
+S3b LightGBM                                      +0.032         0.011   2.94        0.074
+S3b EBM                                           +0.035         0.015   2.40        0.094
+S3b NeuMiss                                       +0.024         0.010   2.41        0.069
+S4 residual logreg                                +0.060         0.014   4.28        0.003
+S7 GRU-D                                          +0.030         0.014   2.13        0.103
+S6 event-BERT d=64                                +0.046         0.014   3.20        0.014

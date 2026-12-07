@@ -1,0 +1,91 @@
+== (1) availability identity: phi_all = pi * phi_present (families not always present) ==
+  biom_infl            pi=0.161  phi_all=+0.0035  phi_present(n=194)=+0.0220 +- 0.0028  pi*phi_present=+0.0035  max|phi| on absent=0.0e+00
+                    phi_all  phi_on_biom_infl_present  se_on_present  phi_on_biom_infl_absent
+biom_neuro           0.0055                    0.0342         0.0061                   0.0000
+gcs                  0.0530                    0.0305         0.0087                   0.0574
+ct_read_adm          0.0482                    0.0262         0.0040                   0.0524
+clin_info_adm        0.0426                    0.0253         0.0048                   0.0459
+biom_infl            0.0035                    0.0220         0.0028                   0.0000
+demographic          0.0305                    0.0170         0.0056                   0.0331
+trauma_event         0.0162                    0.0107         0.0027                   0.0173
+ct_events            0.0006                    0.0016         0.0006                   0.0004
+pre_ICU              0.0014                   -0.0001         0.0013                   0.0017
+administr_info_adm  -0.0004                   -0.0003         0.0002                  -0.0004
+  sum phi (= v(full)-v(empty)) on present=0.1672 vs absent=0.2077
+
+  biom_neuro           pi=0.161  phi_all=+0.0055  phi_present(n=194)=+0.0342 +- 0.0061  pi*phi_present=+0.0055  max|phi| on absent=0.0e+00
+                    phi_all  phi_on_biom_neuro_present  se_on_present  phi_on_biom_neuro_absent
+biom_neuro           0.0055                     0.0342         0.0061                    0.0000
+gcs                  0.0530                     0.0305         0.0087                    0.0574
+ct_read_adm          0.0482                     0.0262         0.0040                    0.0524
+clin_info_adm        0.0426                     0.0253         0.0048                    0.0459
+biom_infl            0.0035                     0.0220         0.0028                    0.0000
+demographic          0.0305                     0.0170         0.0056                    0.0331
+trauma_event         0.0162                     0.0107         0.0027                    0.0173
+ct_events            0.0006                     0.0016         0.0006                    0.0004
+pre_ICU              0.0014                    -0.0001         0.0013                    0.0017
+administr_info_adm  -0.0004                    -0.0003         0.0002                   -0.0004
+  sum phi (= v(full)-v(empty)) on present=0.1672 vs absent=0.2077
+
+  pre_ICU              pi=0.966  phi_all=+0.0014  phi_present(n=1165)=+0.0014 +- 0.0009  pi*phi_present=+0.0014  max|phi| on absent=0.0e+00
+                    phi_all  phi_on_pre_ICU_present  se_on_present  phi_on_pre_ICU_absent
+gcs                  0.0530                  0.0553         0.0046                -0.0109
+ct_read_adm          0.0482                  0.0475         0.0027                 0.0674
+clin_info_adm        0.0426                  0.0413         0.0028                 0.0784
+demographic          0.0305                  0.0300         0.0027                 0.0454
+trauma_event         0.0162                  0.0152         0.0018                 0.0461
+biom_neuro           0.0055                  0.0057         0.0011                 0.0000
+biom_infl            0.0035                  0.0037         0.0005                 0.0000
+pre_ICU              0.0014                  0.0014         0.0009                 0.0000
+ct_events            0.0006                  0.0006         0.0002                 0.0000
+administr_info_adm  -0.0004                 -0.0004         0.0002                 0.0001
+  sum phi (= v(full)-v(empty)) on present=0.2003 vs absent=0.2266
+
+  ct_events            pi=0.017  phi_all=+0.0006  phi_present(n=20)=+0.0374 +- 0.0082  pi*phi_present=+0.0006  max|phi| on absent=0.0e+00
+                    phi_all  phi_on_ct_events_present  se_on_present  phi_on_ct_events_absent
+ct_read_adm          0.0482                    0.0496         0.0171                   0.0482
+ct_events            0.0006                    0.0374         0.0082                   0.0000
+demographic          0.0305                    0.0341         0.0172                   0.0304
+biom_infl            0.0035                    0.0178         0.0091                   0.0033
+clin_info_adm        0.0426                    0.0167         0.0202                   0.0430
+gcs                  0.0530                    0.0166         0.0349                   0.0537
+trauma_event         0.0162                    0.0130         0.0105                   0.0163
+administr_info_adm  -0.0004                   -0.0044         0.0025                  -0.0003
+biom_neuro           0.0055                   -0.0044         0.0142                   0.0057
+pre_ICU              0.0014                   -0.0069         0.0039                   0.0015
+  sum phi (= v(full)-v(empty)) on present=0.1696 vs absent=0.2017
+
+== (4) landmark / immortal time (day-5 draws) ==
+  adm+day5   n= 151  class dist=[0.166 0.232 0.351 0.252]  phi_biom_infl=+0.0242+-0.0034  phi_biom_neuro=+0.0288+-0.0067
+  adm only   n=  42  class dist=[0.262 0.095 0.167 0.476]  phi_biom_infl=+0.0153+-0.0034  phi_biom_neuro=+0.0537+-0.0150
+  day5 only  n=   1  class dist=[0. 1. 0. 0.]  phi_biom_infl=-0.0148+-nan  phi_biom_neuro=+0.0364+-nan
+  deleted 304 day-5 tokens (biom_infl_5day, biom_neuro_5day); biomarker families are now the admission draw only
+  v(full) without day-5 tokens = 0.7620  (with: 0.7633);  v(empty)=0.5621
+
+  Shapley with vs without the day-5 draw (drawn = admission draw present, n=193):
+                    phi_all_with_day5  phi_all_no_day5  phi_drawn_with_day5  phi_drawn_no_day5  se_drawn_no_day5
+gcs                            0.0530           0.0533               0.0307             0.0321            0.0092
+administr_info_adm            -0.0004          -0.0004              -0.0003            -0.0006            0.0003
+biom_infl                      0.0035           0.0018               0.0222             0.0112            0.0020
+biom_neuro                     0.0055           0.0041               0.0342             0.0256            0.0060
+clin_info_adm                  0.0426           0.0429               0.0254             0.0274            0.0051
+ct_read_adm                    0.0482           0.0489               0.0260             0.0301            0.0044
+demographic                    0.0305           0.0312               0.0170             0.0212            0.0062
+pre_ICU                        0.0014           0.0014              -0.0000             0.0001            0.0014
+trauma_event                   0.0162           0.0162               0.0108             0.0107            0.0028
+ct_events                      0.0006           0.0006               0.0016             0.0017            0.0006
+  ranking on the 193 drawn patients without day-5 tokens: gcs > ct_read_adm > clin_info_adm > biom_neuro > demographic > biom_infl > trauma_event > ct_events > pre_ICU > administr_info_adm
+
+== (3) presence game: presence-only logistic regression, Shapley over the families ==
+  presence-only: v(full)=0.6158  v(empty)=0.5539  total=0.0619  (value game total: 0.2012)
+                    phi_presence      se  phi_value_game  n_indicators  content_lower_bound
+gcs                       0.0377  0.0024          0.0530             8               0.0153
+clin_info_adm             0.0132  0.0012          0.0426             2               0.0294
+biom_neuro                0.0030  0.0005          0.0055             4               0.0025
+administr_info_adm        0.0023  0.0005         -0.0004             2              -0.0027
+trauma_event              0.0020  0.0004          0.0162             2               0.0142
+biom_infl                 0.0016  0.0003          0.0035             4               0.0020
+pre_ICU                   0.0009  0.0005          0.0014             2               0.0005
+ct_read_adm               0.0007  0.0003          0.0482             2               0.0475
+demographic               0.0003  0.0005          0.0305             2               0.0302
+ct_events                 0.0001  0.0004          0.0006             4               0.0005

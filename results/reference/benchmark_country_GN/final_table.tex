@@ -1,0 +1,20 @@
+\begin{table}[]
+\centering
+\caption{All models, centre-isolated split, test centres balanced by country.}
+\label{tab:bench-cb}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Model & Train QWK/AUC & Val QWK/AUC & Test QWK/AUC \\
+\midrule
+Event Transformer, $d{=}64$ (ours) & 0.718 / 0.866 & \textbf{0.686} / \textbf{0.817} & 0.665 / 0.824 \\
+NeuMiss (NaN input) & 0.720 / 0.853 & 0.670 / 0.807 & \textbf{0.686} / 0.824 \\
+GRU-D (9-day grid) & 0.697 / 0.866 & 0.656 / 0.815 & 0.680 / \textbf{0.836} \\
+XGBoost ($-1$ missing) & 0.905 / 0.988 & 0.645 / 0.807 & 0.679 / 0.826 \\
+LightGBM & 0.937 / 0.995 & 0.650 / 0.803 & 0.678 / 0.818 \\
+EBM (glass-box GAM) & 0.740 / 0.895 & 0.641 / 0.803 & 0.675 / 0.826 \\
+Residual-informed regression & 0.727 / 0.888 & 0.638 / 0.798 & 0.651 / 0.818 \\
+Logistic regression ($-1$ missing) & 0.715 / 0.884 & 0.623 / 0.788 & 0.645 / 0.808 \\
+Presence-only regression (no values) & 0.333 / 0.653 & 0.335 / 0.639 & 0.443 / 0.666 \\
+\bottomrule
+\end{tabular}
+\end{table}
